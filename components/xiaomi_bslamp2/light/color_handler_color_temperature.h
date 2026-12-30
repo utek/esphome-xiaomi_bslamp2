@@ -115,14 +115,29 @@ class ColorHandlerColorTemperature : public ColorHandler {
     return brightness;
   }
 
-  RGBWLevelsByTemperature lookup_in_table_(RGBWLevelsTable table, float temperature) {
-    for (RGBWLevelsByTemperature& item : table)
-      if (temperature >= item.from_temperature)
-        return item;
-    // Temperature too low. Shouldn't happen, because of validation
-    // at higher levels. But when it happens, simply return the data
-    // for lowest available temperature.
-    return table[0];
+  /**
+   * Returns the levels for the provided temperature, using linear
+   * interpolation between the two surrounding table entries. Temperatures
+   * outside the range of the table use the nearest table entry.
+   */
+  RGBWLevelsByTemperature lookup_in_table_(const RGBWLevelsTable &table, float temperature) {
+    if (temperature >= table.front().from_temperature)
+      return table.front();
+    for (size_t i = 1; i < table.size(); i++) {
+      const auto &warm = table[i - 1];
+      const auto &cold = table[i];
+      if (temperature >= cold.from_temperature) {
+        auto d = (temperature - cold.from_temperature) / (warm.from_temperature - cold.from_temperature);
+        return {
+            temperature,
+            std::lerp(cold.red, warm.red, d),
+            std::lerp(cold.green, warm.green, d),
+            std::lerp(cold.blue, warm.blue, d),
+            std::lerp(cold.white, warm.white, d),
+        };
+      }
+    }
+    return table.back();
   }
 };
 

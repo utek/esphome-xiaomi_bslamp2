@@ -372,7 +372,7 @@ class ColorHandlerRGB : public ColorHandler {
    * data. Brightness can be applied by means of linear interpolation.
    */
   void apply_brightness_(RGBPoint *p, float brightness, RGB *rgb) {
-    auto d = brightness - 0.01f;
+    auto d = std::max(0.0f, (brightness - 0.01f) / 0.99f);
     rgb->red = std::lerp(p->low.red, p->high.red, d);
     rgb->green = std::lerp(p->low.green, p->high.green, d);
     rgb->blue = std::lerp(p->low.blue, p->high.blue, d);

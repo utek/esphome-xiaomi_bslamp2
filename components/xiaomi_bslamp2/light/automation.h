@@ -61,6 +61,9 @@ template<typename... Ts> class DiscoAction : public Action<Ts...> {
     call.set_red(this->red_.optional_value(x...));
     call.set_green(this->green_.optional_value(x...));
     call.set_blue(this->blue_.optional_value(x...));
+    // Don't let the disco color inherit the color brightness of the active color.
+    if (this->red_.has_value() || this->green_.has_value() || this->blue_.has_value())
+      call.set_color_brightness(1.0f);
     call.set_color_temperature(this->color_temperature_.optional_value(x...));
     call.set_effect(this->effect_.optional_value(x...));
     call.set_flash_length(this->flash_length_.optional_value(x...));
