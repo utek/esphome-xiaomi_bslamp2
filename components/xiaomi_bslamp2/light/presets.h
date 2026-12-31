@@ -38,6 +38,9 @@ class Preset : public Component {
       call.set_green(*green_);
     if (blue_.has_value())
       call.set_blue(*blue_);
+    // Don't let the preset inherit the color brightness of a previous color.
+    if (red_.has_value() || green_.has_value() || blue_.has_value())
+      call.set_color_brightness(1.0f);
     if (color_temperature_.has_value())
       call.set_color_temperature(*color_temperature_);
     if (effect_.has_value())

@@ -37,14 +37,17 @@ class XiaomiBslamp2LightTransitionTransformer : public light::LightTransitionTra
     end_.set_light_color_values(target_values_);
 
     // Update the light mode of the light HAL to the target state, unless
-    // this is night mode. For night mode, the update is done after the
+    // this is night mode or off. For night mode, the update is done after the
     // state has been reached. This makes sure that forcing instant
     // transitions for night light to night light is only done when the
     // night light status has actually been reached. E.g. when in RGB mode
     // and transitioning to night light in 10 seconds, interrupting this
     // after 5 seconds with a new night light setting should not make the
     // transition instant.
-    if (end_.light_mode != LIGHT_MODE_NIGHT) {
+    // The same applies to turning off the light. When a transition to off
+    // is interrupted by a night light setting, the light is still on, so
+    // the transition to night light must not be instant.
+    if (end_.light_mode != LIGHT_MODE_NIGHT && end_.light_mode != LIGHT_MODE_OFF) {
       light_->set_light_mode(end_.light_mode);
     }
 

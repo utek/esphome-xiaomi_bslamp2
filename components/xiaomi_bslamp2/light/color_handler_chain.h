@@ -36,6 +36,12 @@ class ColorHandlerChain : public ColorHandler {
   }
 
   bool set_light_color_values(light::LightColorValues v) {
+    // ESPHome normalizes RGB colors, so at least one of the components is
+    // always 1.0. How dark the color is, is stored in the color brightness.
+    // Combine it with the master brightness, to get the brightness to use.
+    if (v.get_color_mode() == light::ColorMode::RGB)
+      v.set_brightness(v.get_brightness() * v.get_color_brightness());
+
     // The actual implementation of the various light modes is in separate
     // targeted classes. These classes are called here in a chain of
     // command-like pattern, to let the first one that can handle the light

@@ -35,39 +35,39 @@ using RGBWLevelsTable = std::array<RGBWLevelsByTemperature, 15>;
 
 // clang-format off
 static const RGBWLevelsTable rgbw_levels_1_ {{
-    { 501.0f, 0.873f, 0.907f, 1.000f, 0.063f },
-    { 455.0f, 0.873f, 0.896f, 1.000f, 0.063f },
-    { 417.0f, 0.873f, 0.891f, 1.000f, 0.068f },
-    { 371.0f, 0.873f, 0.880f, 1.000f, 0.070f },
-    { 334.0f, 0.873f, 0.887f, 1.000f, 0.088f },
-    { 313.0f, 0.882f, 0.904f, 1.000f, 0.128f },
+    { 501.0f, 0.873f, 0.921f, 1.000f, 0.063f },
+    { 455.0f, 0.873f, 0.912f, 1.000f, 0.063f },
+    { 417.0f, 0.873f, 0.907f, 1.000f, 0.068f },
+    { 371.0f, 0.873f, 0.898f, 1.000f, 0.070f },
+    { 334.0f, 0.873f, 0.904f, 1.000f, 0.088f },
+    { 313.0f, 0.882f, 0.918f, 1.000f, 0.128f },
     { 295.0f, 0.947f, 1.000f, 0.968f, 0.145f },
     { 251.0f, 0.999f, 1.000f, 1.000f, 0.155f },
-    { 223.0f, 1.000f, 0.899f, 0.921f, 0.130f },
-    { 201.0f, 1.000f, 0.873f, 0.908f, 0.115f },
-    { 182.0f, 1.000f, 0.873f, 0.901f, 0.103f },
-    { 173.0f, 1.000f, 0.873f, 0.904f, 0.094f },
-    { 167.0f, 1.000f, 0.873f, 0.891f, 0.098f },
-    { 154.0f, 1.000f, 0.873f, 0.894f, 0.090f },
-    { 153.0f, 1.000f, 0.873f, 0.892f, 0.088f }
+    { 223.0f, 1.000f, 0.975f, 0.921f, 0.130f },
+    { 201.0f, 1.000f, 0.968f, 0.908f, 0.115f },
+    { 182.0f, 1.000f, 0.968f, 0.901f, 0.103f },
+    { 173.0f, 1.000f, 0.968f, 0.904f, 0.094f },
+    { 167.0f, 1.000f, 0.968f, 0.891f, 0.098f },
+    { 154.0f, 1.000f, 0.968f, 0.894f, 0.090f },
+    { 153.0f, 1.000f, 0.968f, 0.892f, 0.088f }
 }};
 
 static const RGBWLevelsTable rgbw_levels_100_ {{
-    { 501.0f, 0.000f, 0.344f, 1.000f, 0.068f },
-    { 455.0f, 0.000f, 0.237f, 1.000f, 0.093f },
-    { 417.0f, 0.000f, 0.186f, 1.000f, 0.120f },
-    { 371.0f, 0.000f, 0.149f, 1.000f, 0.167f },
-    { 334.0f, 0.000f, 0.135f, 1.000f, 0.325f },
-    { 313.0f, 0.097f, 0.314f, 1.000f, 0.740f },
+    { 501.0f, 0.000f, 0.442f, 1.000f, 0.068f },
+    { 455.0f, 0.000f, 0.351f, 1.000f, 0.093f },
+    { 417.0f, 0.000f, 0.308f, 1.000f, 0.120f },
+    { 371.0f, 0.000f, 0.277f, 1.000f, 0.167f },
+    { 334.0f, 0.000f, 0.265f, 1.000f, 0.325f },
+    { 313.0f, 0.097f, 0.417f, 1.000f, 0.740f },
     { 295.0f, 0.745f, 1.000f, 0.953f, 0.905f },
     { 251.0f, 1.000f, 1.000f, 1.000f, 1.000f },
-    { 223.0f, 1.000f, 0.267f, 0.485f, 0.765f },
-    { 201.0f, 1.000f, 0.000f, 0.355f, 0.609f },
-    { 182.0f, 1.000f, 0.000f, 0.282f, 0.489f },
-    { 173.0f, 1.000f, 0.000f, 0.313f, 0.392f },
-    { 167.0f, 1.000f, 0.000f, 0.180f, 0.422f },
-    { 154.0f, 1.000f, 0.000f, 0.218f, 0.368f },
-    { 153.0f, 1.000f, 0.000f, 0.187f, 0.335f }
+    { 223.0f, 1.000f, 0.817f, 0.485f, 0.765f },
+    { 201.0f, 1.000f, 0.750f, 0.355f, 0.609f },
+    { 182.0f, 1.000f, 0.750f, 0.282f, 0.489f },
+    { 173.0f, 1.000f, 0.750f, 0.313f, 0.392f },
+    { 167.0f, 1.000f, 0.750f, 0.180f, 0.422f },
+    { 154.0f, 1.000f, 0.750f, 0.218f, 0.368f },
+    { 153.0f, 1.000f, 0.750f, 0.187f, 0.335f }
 }};
 // clang-format on
 
@@ -115,14 +115,29 @@ class ColorHandlerColorTemperature : public ColorHandler {
     return brightness;
   }
 
-  RGBWLevelsByTemperature lookup_in_table_(RGBWLevelsTable table, float temperature) {
-    for (RGBWLevelsByTemperature& item : table)
-      if (temperature >= item.from_temperature)
-        return item;
-    // Temperature too low. Shouldn't happen, because of validation
-    // at higher levels. But when it happens, simply return the data
-    // for lowest available temperature.
-    return table[0];
+  /**
+   * Returns the levels for the provided temperature, using linear
+   * interpolation between the two surrounding table entries. Temperatures
+   * outside the range of the table use the nearest table entry.
+   */
+  RGBWLevelsByTemperature lookup_in_table_(const RGBWLevelsTable &table, float temperature) {
+    if (temperature >= table.front().from_temperature)
+      return table.front();
+    for (size_t i = 1; i < table.size(); i++) {
+      const auto &warm = table[i - 1];
+      const auto &cold = table[i];
+      if (temperature >= cold.from_temperature) {
+        auto d = (temperature - cold.from_temperature) / (warm.from_temperature - cold.from_temperature);
+        return {
+            temperature,
+            std::lerp(cold.red, warm.red, d),
+            std::lerp(cold.green, warm.green, d),
+            std::lerp(cold.blue, warm.blue, d),
+            std::lerp(cold.white, warm.white, d),
+        };
+      }
+    }
+    return table.back();
   }
 };
 

@@ -23,6 +23,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   reference to the esphome-flasher application, because that one has been deprecated.
   Thanks to home-assistant community user @n00bundercover for the heads up on this!
 
+- Dark RGB colors (e.g. `rgb_color: [128, 0, 0]` from Home Assistant) are now shown darker,
+  instead of at the full brightness of the light. **Note:** automations that use such colors
+  will result in a dimmer light than before. Colors that end up at the lowest brightness will
+  activate the night light.
+
 ### Developer changes
 
 - The core configuration package now allows for overriding the location of the external
